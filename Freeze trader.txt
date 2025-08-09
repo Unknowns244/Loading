@@ -1,0 +1,102 @@
+local Players = game:GetService("Players")
+local LocalPlayer = Players.LocalPlayer
+
+-- GUI setup
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "GrowAGardenScriptsUI"
+screenGui.ResetOnSpawn = false
+screenGui.Parent = LocalPlayer:WaitForChild("PlayerGui")
+
+-- Main Frame
+local mainFrame = Instance.new("Frame")
+mainFrame.Size = UDim2.new(0, 250, 0, 150)
+mainFrame.Position = UDim2.new(0.05, 0, 0.3, 0)
+mainFrame.BackgroundColor3 = Color3.fromRGB(50, 205, 50)
+mainFrame.BorderSizePixel = 0
+mainFrame.Active = true
+mainFrame.Draggable = true
+mainFrame.Parent = screenGui
+
+-- Title
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1, 0, 0, 40)
+title.BackgroundTransparency = 1
+title.Text = "GrowAGardenScriptsOP"
+title.TextColor3 = Color3.fromRGB(255, 255, 255)
+title.Font = Enum.Font.Cartoon
+title.TextScaled = true
+title.Parent = mainFrame
+
+-- Brick Background
+local brickBackground = Instance.new("Frame")
+brickBackground.Size = UDim2.new(1, 0, 1, -40)
+brickBackground.Position = UDim2.new(0, 0, 0, 40)
+brickBackground.BackgroundColor3 = Color3.fromRGB(139, 69, 19)
+brickBackground.BorderSizePixel = 0
+brickBackground.ClipsDescendants = true
+brickBackground.Parent = mainFrame
+
+-- Generate fake LEGO studs
+for y = 0, 3 do
+	for x = 0, 4 do
+		local stud = Instance.new("Frame")
+		stud.Size = UDim2.new(0, 20, 0, 20)
+		stud.Position = UDim2.new(0, x * 50, 0, y * 30)
+		stud.BackgroundColor3 = Color3.fromRGB(120, 60, 10)
+		stud.BorderSizePixel = 0
+
+		local corner = Instance.new("UICorner")
+		corner.CornerRadius = UDim.new(0, 4)
+		corner.Parent = stud
+
+		stud.Parent = brickBackground
+	end
+end
+
+-- Function to make toggles
+local function createToggle(name, posY)
+	local label = Instance.new("TextLabel")
+	label.Size = UDim2.new(0, 150, 0, 30)
+	label.Position = UDim2.new(0, 10, 0, posY)
+	label.BackgroundTransparency = 1
+	label.Text = name
+	label.Font = Enum.Font.Cartoon
+	label.TextColor3 = Color3.new(1, 1, 1)
+	label.TextScaled = true
+	label.Parent = brickBackground
+
+	local toggle = Instance.new("TextButton")
+	toggle.Size = UDim2.new(0, 50, 0, 25)
+	toggle.Position = UDim2.new(1, -65, 0, posY + 2)
+	toggle.BackgroundColor3 = Color3.fromRGB(0, 200, 0)
+	toggle.BorderSizePixel = 0
+	toggle.Text = ""
+	toggle.AutoButtonColor = false
+	toggle.Parent = brickBackground
+
+	local on = true
+	toggle.MouseButton1Click:Connect(function()
+		on = not on
+		toggle.BackgroundColor3 = on and Color3.fromRGB(0, 200, 0) or Color3.fromRGB(100, 100, 100)
+		print(name .. ": " .. tostring(on))
+	end)
+end
+
+-- Create toggles
+createToggle("FREEZE TRADE", 10)
+helper() -- Hidden in the middle
+createToggle("AUTO ACCEPT", 50)
+
+-- Decorative Square
+local square = Instance.new("Frame")
+square.Size = UDim2.new(0, 80, 0, 80)
+square.Position = UDim2.new(0, 85, 0, 90)
+square.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+square.BorderColor3 = Color3.fromRGB(0, 0, 0)
+square.BorderSizePixel = 2
+square.Parent = brickBackgroundquare.Size = UDim2.new(0, 80, 0, 80)
+square.Position = UDim2.new(0, 85, 0, 90)
+square.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+square.BorderColor3 = Color3.fromRGB(0, 0, 0)
+square.BorderSizePixel = 2
+square.Parent = brickBackground
